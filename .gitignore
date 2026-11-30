@@ -1,0 +1,6 @@
+result
+result-*
+*.key
+*.pem
+.env
+secrets/plaintext/
