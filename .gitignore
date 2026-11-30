@@ -1,6 +1,37 @@
+
+*.agekey
+/backups/
+*.bak
+# Build outputs
+/data/
+# Databases and backups
+*.db
+*.db-*
+*.env
+.env
+.env.*
+*.hash
+id_ed25519
+id_rsa
+*-inspect.json
+*.key
+/old-root/
+*.p12
+*.pem
+*.pfx
+/private/
+# Private data
+rescue.nix
+/result
+/result-*
 result
 result-*
-*.key
-*.pem
-.env
+# Secrets and credentials
+/secrets/plaintext/
 secrets/plaintext/
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.tar.gz
+*.token
+*.zip

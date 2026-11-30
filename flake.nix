@@ -24,6 +24,14 @@
           ./hosts/nixos-01
         ];
       };
+      # OCI Alaways Free Instand
+      oracle-vault = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        
+         modules = [
+          ./hosts/oracle-vault
+        ];
+     };
     };
   };
 }
