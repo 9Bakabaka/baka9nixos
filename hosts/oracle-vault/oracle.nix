@@ -6,7 +6,6 @@
       efiSysMountPoint = "/boot/efi";
       canTouchEfiVariables = false;
     };
-
     grub = {
       enable = true;
       device = "nodev";
@@ -16,7 +15,7 @@
       copyKernels = true;
     };
   };
-
+  services.cron.enable = true;
   boot.kernelParams = [
     "console=tty1"
     "console=ttyS0,115200"
