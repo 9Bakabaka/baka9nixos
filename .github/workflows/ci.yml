@@ -1,0 +1,80 @@
+
+name: NixOS CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Validate Flake
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: cachix/install-nix-action@v31
+
+      - name: Check configuration
+        run: nix flake check --no-build --show-trace
+
+  security:
+    name: Secret Scan
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: cachix/install-nix-action@v31
+
+      - name: Scan Git history
+        run: |
+          nix run --inputs-from . nixpkgs#gitleaks -- \
+            git . --log-opts="--all" --redact=100
+
+      - name: Scan files
+        run: |
+          nix run --inputs-from . nixpkgs#gitleaks -- \
+            dir . --redact=100
+
+  build:
+    name: Build ${{ matrix.host }}
+    needs: [check, security]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    strategy:
+      fail-fast: false
+      matrix:
+        host:
+          - nixos-01
+          - oracle-vault
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: cachix/install-nix-action@v31
+
+      - name: Build NixOS
+        run: |
+          nix build \
+            .#nixosConfigurations.${{ matrix.host }}.config.system.build.toplevel \
+            --no-link \
+            --print-build-logs \
+            --show-trace
