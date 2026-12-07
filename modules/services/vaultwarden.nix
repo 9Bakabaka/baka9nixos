@@ -18,8 +18,8 @@
       PASSWORD_HINTS_ALLOWED = false;
       SHOW_PASSWORD_HINT = false;
       HTTP_REQUEST_BLOCK_NON_GLOBAL_IPS = true;
-      WEB_VAULT_ENABLED=false
-      SENDS_ALLOWED=false
+      WEB_VAULT_ENABLED=false;
+      SENDS_ALLOWED=false;
       
       # SMTP security
       SMTP_ACCEPT_INVALID_CERTS = false;
