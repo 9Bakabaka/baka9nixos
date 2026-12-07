@@ -5,8 +5,7 @@
     ../../modules/services/vaultwarden.nix
     ../../modules/services/cloudflared.nix
     ../../modules/services/technitium.nix
-    
-    
+    ../../modules/boinc.nix    
   ];
 
   # Workaround for https://github.com/NixOS/nix/issues/8502
